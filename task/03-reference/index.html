@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活动日程页复刻 · 设计稿像素级复刻 · Visual Coding 参考设计复刻 · 中等</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/schedule.css">
+</head>
+<body>
+<div id="artboard">
+
+  <header id="titlebar" class="zone" data-node="titlebar">
+    <svg id="mark" class="mark" data-node="mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <rect x="0" y="0" width="48" height="48" rx="10" fill="#33284a"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="#e6c9a2" stroke-width="2"/>
+      <path d="M16 18.5 H32 M24 18.5 V32" fill="none" stroke="#fff6e9" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+    <p id="org" class="line" data-node="org">潮汐原野信息设计社</p>
+    <h1 id="headline" class="line" data-node="headline">2027 潮汐原野排版周｜日程与预约</h1>
+    <p id="dateline" class="line" data-node="dateline">2027-11-10 至 11-14 · 潮汐原野信息设计社</p>
+    <p id="topicline" class="line" data-node="topicline">场景：设计稿像素级复刻 · 题型：Visual Coding 参考设计复刻 · 难度：中等</p>
+    <i id="rule" class="rule" data-node="rule" aria-hidden="true"></i>
+  </header>
+
+  <nav id="daytabs" class="zone" data-node="daytabs" role="tablist" aria-label="日程日期"></nav>
+
+  <section id="sessionlist" class="zone" data-node="sessionlist" aria-label="日程列表"></section>
+
+  <aside id="signupcard" class="zone" data-node="signupcard" aria-label="预约这场">
+    <h2 id="rsvp-head" class="line" data-node="rsvp-head">预约这场</h2>
+    <p id="rsvp-tip" class="line" data-node="rsvp-tip">先在左边点一场日程，再点下面的按钮。</p>
+
+    <div id="rsvp-pick" class="pick" data-node="rsvp-pick">
+      <svg id="rsvp-pick-mark" class="pick__mark" data-node="rsvp-pick-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+        <circle cx="9" cy="9" r="7.4" fill="none" stroke="#6f6480" stroke-width="1.6"/>
+        <path d="M5.6 9.3 L8.2 11.9 L12.6 6.6" fill="none" stroke="#a0460f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p id="rsvp-pick-cap" class="line" data-node="rsvp-pick-cap">当前选择</p>
+      <p id="rsvp-pick-name" class="line" data-node="rsvp-pick-name" aria-live="polite">还没有选场次</p>
+      <p id="rsvp-pick-when" class="line" data-node="rsvp-pick-when">点左边的日程卡选一场</p>
+      <p id="rsvp-pick-by" class="line" data-node="rsvp-pick-by">分享人：—</p>
+      <p id="rsvp-pick-place" class="line" data-node="rsvp-pick-place">地点：—</p>
+    </div>
+
+    <label id="rsvp-who-label" class="line" data-node="rsvp-who-label" for="rsvp-who">称呼</label>
+    <input id="rsvp-who" class="field" data-node="rsvp-who" type="text" placeholder="怎么称呼你" autocomplete="off">
+    <label id="rsvp-mail-label" class="line" data-node="rsvp-mail-label" for="rsvp-mail">邮箱</label>
+    <input id="rsvp-mail" class="field" data-node="rsvp-mail" type="email" placeholder="you@example.org" autocomplete="off">
+
+    <p id="rsvp-msg" class="line line--wrap" data-node="rsvp-msg" aria-live="polite">演示页面：信息只留在本机，不会提交到任何服务器。</p>
+    <button id="rsvp-go" class="go" data-node="rsvp-go" type="button" disabled aria-disabled="true">提交预约</button>
+  </aside>
+
+</div>
+<script src="src/sessions-data.js"></script>
+<script src="assets/schedule.js"></script>
+</body>
+</html>

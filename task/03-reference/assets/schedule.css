@@ -1,0 +1,200 @@
+/*
+ * 活动日程页 · 参考成品样式
+ * 几何与配色取值对着 02-inputs/标注.json：画板 1440×900，1 单位 = 1 CSS px。
+ * 画板固定尺寸，不响应式；判定视口不小于画板。
+ */
+
+:root {
+  --paper: #f5f1ea;
+  --surface: #fffdf8;
+  --ink: #33284a;
+  --on-ink: #fff6e9;
+  --on-ink-soft: #e6c9a2;
+  --text: #2a2433;
+  --muted: #6f6480;
+  --line: #e2d9cb;
+  --line-strong: #cdbfa9;
+  --accent: #a0460f;
+  --accent-soft: #f9e6d6;
+  --disabled-bg: #ebe4d8;
+  --disabled-text: #a69c8d;
+  --placeholder: #b5ab9c;
+  --talk-shadow: 0 4px 14px rgba(51, 40, 74, 0.09);
+  --talk-ring: 0 0 0 3px rgba(160, 70, 15, 0.24);
+  --rsvp-shadow: 0 12px 32px rgba(51, 40, 74, 0.12);
+  --chip-pitch: 256px;
+  --talk-pitch: 148px;
+  --font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p { margin: 0; font-weight: 400; }
+
+button { -webkit-appearance: none; appearance: none; }
+
+#artboard {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  margin: 0 auto;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* 四个区块与它们的子节点：绝对定位在画板坐标系里 */
+.zone { position: absolute; }
+.zone > *, .chip > *, .talk > *, .talk__when > *, .pick > * { position: absolute; }
+
+/* 文字盒：宽高写死；判定断言的是这个容器盒，不是字形包围盒 */
+.line, .chip span, .talk span, .tally {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.line--wrap { white-space: normal; text-overflow: clip; }
+
+/* ------------------------------------------------------------ 标题条 */
+#titlebar { left: 0; top: 0; width: 1440px; height: 96px; background: var(--surface); }
+#mark { left: 96px; top: 24px; display: block; width: 48px; height: 48px; }
+#org { left: 160px; top: 22px; width: 260px; height: 19px; font-size: 13px; line-height: 19px; color: var(--muted); }
+#headline {
+  left: 160px; top: 44px; width: 640px; height: 36px;
+  font-size: 26px; line-height: 36px; font-weight: 700; color: var(--text);
+}
+#dateline {
+  left: 880px; top: 26px; width: 464px; height: 21px;
+  font-size: 14px; line-height: 21px; font-weight: 700; color: var(--text); text-align: right;
+}
+#topicline {
+  left: 840px; top: 54px; width: 504px; height: 19px;
+  font-size: 13px; line-height: 19px; color: var(--muted); text-align: right;
+}
+#rule { left: 0; top: 92px; width: 1440px; height: 4px; background: var(--accent); }
+
+/* ------------------------------------------------------------ 日期标签栏 */
+#daytabs { left: 96px; top: 132px; width: 1248px; height: 56px; }
+
+.chip {
+  top: 0; left: calc((var(--i) - 1) * var(--chip-pitch));
+  width: 224px; height: 56px; margin: 0; padding: 0;
+  border: 2px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--text);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+/* 标签边框 2px 画在盒子内侧；文字以 padding box 定位，left/top 比标注的相对偏移小 2px */
+.chip__day { left: 16px; top: 6px; width: 130px; height: 23px; font-size: 16px; line-height: 23px; font-weight: 700; }
+.chip__num {
+  left: 148px; top: 8px; width: 56px; height: 19px;
+  font-size: 12px; line-height: 19px; color: var(--muted); text-align: right;
+}
+.chip__wk { left: 16px; top: 30px; width: 130px; height: 17px; font-size: 12px; line-height: 17px; color: var(--muted); }
+.chip:hover { border-color: var(--line-strong); }
+.chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.chip[aria-selected="true"] .chip__num,
+.chip[aria-selected="true"] .chip__wk { color: var(--on-ink-soft); }
+
+/* ------------------------------------------------------------ 日程卡列表 */
+#sessionlist { left: 96px; top: 216px; width: 780px; height: 612px; }
+
+.talk {
+  left: 0; top: calc((var(--i) - 1) * var(--talk-pitch));
+  width: 780px; height: 132px; margin: 0; padding: 0;
+  border: 2px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--text);
+  box-shadow: var(--talk-shadow);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.talk:hover { border-color: var(--line-strong); }
+.talk[aria-pressed="true"] { border-color: var(--accent); box-shadow: var(--talk-ring), var(--talk-shadow); }
+
+/* 卡片边框 2px 画在盒子内侧；直接子元素以 padding box 定位，left/top 比标注的相对偏移小 2px */
+.talk__when { left: 12px; top: 12px; width: 176px; height: 104px; border-radius: 8px; background: var(--paper); }
+.talk__day { left: 14px; top: 12px; width: 148px; height: 18px; font-size: 12px; line-height: 18px; color: var(--muted); }
+.talk__clock {
+  left: 14px; top: 36px; width: 148px; height: 26px;
+  font-size: 17px; line-height: 26px; font-weight: 700; color: var(--text);
+}
+.talk__place { left: 14px; top: 70px; width: 148px; height: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.talk__name {
+  left: 210px; top: 32px; width: 440px; height: 30px;
+  font-size: 20px; line-height: 30px; font-weight: 700; color: var(--text);
+}
+.talk__by { left: 210px; top: 72px; width: 440px; height: 22px; font-size: 14px; line-height: 22px; color: var(--muted); }
+.talk__code {
+  left: 700px; top: 32px; width: 64px; height: 28px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; line-height: 28px; font-weight: 700; text-align: center;
+}
+.talk[data-booked="true"] .talk__code { background: var(--accent); color: var(--on-ink); }
+
+.tally { left: 0; top: 592px; width: 780px; height: 19px; font-size: 12px; line-height: 19px; color: var(--muted); }
+
+/* ------------------------------------------------------------ 报名卡 */
+#signupcard {
+  left: 924px; top: 216px; width: 420px; height: 612px;
+  border: 2px solid var(--line); border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--rsvp-shadow);
+}
+
+/* 报名卡边框 2px 画在盒子内侧；直接子元素以 padding box 定位，left/top 比标注的相对偏移小 2px */
+#rsvp-head {
+  left: 22px; top: 22px; width: 372px; height: 32px;
+  font-size: 21px; line-height: 32px; font-weight: 700; color: var(--text);
+}
+#rsvp-tip { left: 22px; top: 76px; width: 372px; height: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+#rsvp-pick { left: 22px; top: 118px; width: 372px; height: 160px; border-radius: 10px; background: var(--paper); }
+#rsvp-pick-mark { left: 16px; top: 16px; display: block; width: 18px; height: 18px; }
+#rsvp-pick-cap { left: 42px; top: 16px; width: 300px; height: 19px; font-size: 12px; line-height: 19px; color: var(--muted); }
+#rsvp-pick-name {
+  left: 16px; top: 45px; width: 340px; height: 29px;
+  font-size: 19px; line-height: 29px; font-weight: 700; color: var(--text);
+}
+#rsvp-pick-when { left: 16px; top: 78px; width: 340px; height: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+#rsvp-pick-by { left: 16px; top: 102px; width: 340px; height: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+#rsvp-pick-place { left: 16px; top: 126px; width: 340px; height: 20px; font-size: 13px; line-height: 20px; color: var(--muted); }
+#rsvp-who-label { left: 22px; top: 300px; width: 372px; height: 18px; font-size: 12px; line-height: 18px; color: var(--muted); }
+#rsvp-who { left: 22px; top: 324px; width: 372px; height: 44px; }
+#rsvp-mail-label { left: 22px; top: 390px; width: 372px; height: 18px; font-size: 12px; line-height: 18px; color: var(--muted); }
+#rsvp-mail { left: 22px; top: 414px; width: 372px; height: 44px; }
+#rsvp-msg { left: 22px; top: 478px; width: 372px; height: 38px; font-size: 13px; line-height: 19px; color: var(--muted); }
+#rsvp-go { left: 22px; top: 538px; width: 372px; height: 48px; }
+
+.field {
+  margin: 0; padding: 0 10px;
+  border: 2px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: 14px;
+}
+.field::placeholder { color: var(--placeholder); opacity: 1; }
+
+.go {
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 0;
+  border: 0; border-radius: 10px;
+  background: var(--disabled-bg); color: var(--disabled-text);
+  font-family: inherit; font-size: 17px; line-height: 25px; font-weight: 700;
+  cursor: not-allowed;
+}
+.go:not(:disabled) { background: var(--accent); color: var(--on-ink); cursor: pointer; }
+.go[data-done="true"] { background: var(--accent-soft); color: var(--accent); }
+
+/* ------------------------------------------------------------ 焦点 */
+.chip:focus-visible, .talk:focus-visible, .field:focus-visible, .go:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

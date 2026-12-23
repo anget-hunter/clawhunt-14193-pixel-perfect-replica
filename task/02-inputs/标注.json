@@ -1,0 +1,1914 @@
+{
+  "about": {
+    "name": "活动日程页设计稿标注",
+    "scene": "设计稿像素级复刻",
+    "question_type": "Visual Coding 参考设计复刻",
+    "difficulty": "中等",
+    "generator": "tools/gen_assets.py",
+    "seed": 20270305,
+    "unit": "px；设计稿 viewBox 用户单位与成品 CSS px 1:1",
+    "origin": "画板左上角；成品里换算到 #artboard 的左上角",
+    "note": "节点取值是默认状态（第一个日期、未选场次）下的取值；文字节点的 rect 是固定尺寸的容器盒，不是字形包围盒；带边框的盒子边框画在盒子内侧，子节点以 padding box 定位"
+  },
+  "canvas": {
+    "width": 1440,
+    "height": 900,
+    "fill": "#f5f1ea"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "font_family": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", sans-serif",
+  "palette": {
+    "paper": "#f5f1ea",
+    "surface": "#fffdf8",
+    "ink": "#33284a",
+    "on_ink": "#fff6e9",
+    "on_ink_soft": "#e6c9a2",
+    "text": "#2a2433",
+    "muted": "#6f6480",
+    "line": "#e2d9cb",
+    "accent": "#a0460f",
+    "accent_soft": "#f9e6d6",
+    "disabled_bg": "#ebe4d8",
+    "disabled_text": "#a69c8d",
+    "placeholder": "#b5ab9c"
+  },
+  "metrics": {
+    "margin_x": 96,
+    "gap_header_strip": 36,
+    "gap_strip_list": 28,
+    "gap_columns": 48,
+    "gap_talks": 16,
+    "talk_padding": 14,
+    "chip_gap": 32,
+    "rsvp_padding": 24,
+    "rsvp_button_bottom": 24
+  },
+  "states": {
+    "chip_selected": {
+      "fill": "#33284a",
+      "border": "#33284a",
+      "text": "#fff6e9",
+      "sub": "#e6c9a2"
+    },
+    "talk_selected": {
+      "border": "#a0460f",
+      "ring": "0 0 0 3px rgba(160, 70, 15, 0.24)"
+    },
+    "talk_booked": {
+      "badge_fill": "#a0460f",
+      "badge_text": "#fff6e9"
+    },
+    "button_enabled": {
+      "fill": "#a0460f",
+      "text": "#fff6e9"
+    },
+    "button_booked": {
+      "fill": "#f9e6d6",
+      "text": "#a0460f"
+    }
+  },
+  "templates": {
+    "tally": "{short} 当天 {n} 场 · 全周共 {total} 场",
+    "day_line": "{cn} {weekday}",
+    "chip_count": "{n} 场",
+    "speaker_line": "分享人：{name}",
+    "place_line": "地点：{room}",
+    "when_line": "{cn} {time}",
+    "button": "提交预约",
+    "button_booked": "已预约 · {id}",
+    "receipt": "已预约 {id} · {cn} {start}（演示，未提交）"
+  },
+  "dataset": {
+    "file": "sessions.csv",
+    "columns": [
+      "session_id",
+      "date",
+      "time",
+      "title",
+      "speaker",
+      "room"
+    ],
+    "rows": 12,
+    "days": [
+      "2027-11-10",
+      "2027-11-11",
+      "2027-11-12",
+      "2027-11-13",
+      "2027-11-14"
+    ],
+    "per_day": [
+      4,
+      2,
+      2,
+      2,
+      2
+    ],
+    "initial_day": "2027-11-10",
+    "initial_sessions": [
+      "T101",
+      "T102",
+      "T103",
+      "T104"
+    ],
+    "max_per_day": 4
+  },
+  "layers": [
+    "titlebar",
+    "daytabs",
+    "sessionlist",
+    "signupcard"
+  ],
+  "nodes": [
+    {
+      "node": "titlebar",
+      "layer": "titlebar",
+      "parent": "",
+      "role": "zone",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 96
+      },
+      "fill": "#fffdf8"
+    },
+    {
+      "node": "mark",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "svg",
+      "rect": {
+        "x": 96,
+        "y": 24,
+        "w": 48,
+        "h": 48
+      },
+      "fill": "transparent",
+      "offset": {
+        "x": 96,
+        "y": 24
+      }
+    },
+    {
+      "node": "org",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "text",
+      "rect": {
+        "x": 160,
+        "y": 22,
+        "w": 260,
+        "h": 19
+      },
+      "type": {
+        "size": 13,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "潮汐原野信息设计社",
+      "offset": {
+        "x": 160,
+        "y": 22
+      }
+    },
+    {
+      "node": "headline",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "text",
+      "rect": {
+        "x": 160,
+        "y": 44,
+        "w": 640,
+        "h": 36
+      },
+      "type": {
+        "size": 26,
+        "leading": 36,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "2027 潮汐原野排版周｜日程与预约",
+      "offset": {
+        "x": 160,
+        "y": 44
+      }
+    },
+    {
+      "node": "dateline",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "text",
+      "rect": {
+        "x": 880,
+        "y": 26,
+        "w": 464,
+        "h": 21
+      },
+      "type": {
+        "size": 14,
+        "leading": 21,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "right",
+      "copy": "2027-11-10 至 11-14 · 潮汐原野信息设计社",
+      "offset": {
+        "x": 880,
+        "y": 26
+      }
+    },
+    {
+      "node": "topicline",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "text",
+      "rect": {
+        "x": 840,
+        "y": 54,
+        "w": 504,
+        "h": 19
+      },
+      "type": {
+        "size": 13,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "right",
+      "copy": "场景：设计稿像素级复刻 · 题型：Visual Coding 参考设计复刻 · 难度：中等",
+      "offset": {
+        "x": 840,
+        "y": 54
+      }
+    },
+    {
+      "node": "rule",
+      "layer": "titlebar",
+      "parent": "titlebar",
+      "role": "rule",
+      "rect": {
+        "x": 0,
+        "y": 92,
+        "w": 1440,
+        "h": 4
+      },
+      "fill": "#a0460f",
+      "offset": {
+        "x": 0,
+        "y": 92
+      }
+    },
+    {
+      "node": "daytabs",
+      "layer": "daytabs",
+      "parent": "",
+      "role": "zone",
+      "rect": {
+        "x": 96,
+        "y": 132,
+        "w": 1248,
+        "h": 56
+      },
+      "fill": "transparent"
+    },
+    {
+      "node": "chip-1",
+      "layer": "daytabs",
+      "parent": "daytabs",
+      "role": "button",
+      "rect": {
+        "x": 96,
+        "y": 132,
+        "w": 224,
+        "h": 56
+      },
+      "fill": "#33284a",
+      "radius": 10,
+      "border_width": 2,
+      "border_color": "#33284a",
+      "slot": 1,
+      "day": "2027-11-10",
+      "active": true,
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "node": "chip-1-day",
+      "layer": "daytabs",
+      "parent": "chip-1",
+      "role": "text",
+      "rect": {
+        "x": 114,
+        "y": 140,
+        "w": 130,
+        "h": 23
+      },
+      "type": {
+        "size": 16,
+        "leading": 23,
+        "weight": 700
+      },
+      "color": "#fff6e9",
+      "anchor": "left",
+      "copy": "11月10日",
+      "offset": {
+        "x": 18,
+        "y": 8
+      }
+    },
+    {
+      "node": "chip-1-num",
+      "layer": "daytabs",
+      "parent": "chip-1",
+      "role": "text",
+      "rect": {
+        "x": 246,
+        "y": 142,
+        "w": 56,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#e6c9a2",
+      "anchor": "right",
+      "copy": "4 场",
+      "offset": {
+        "x": 150,
+        "y": 10
+      }
+    },
+    {
+      "node": "chip-1-wk",
+      "layer": "daytabs",
+      "parent": "chip-1",
+      "role": "text",
+      "rect": {
+        "x": 114,
+        "y": 164,
+        "w": 130,
+        "h": 17
+      },
+      "type": {
+        "size": 12,
+        "leading": 17,
+        "weight": 400
+      },
+      "color": "#e6c9a2",
+      "anchor": "left",
+      "copy": "周三",
+      "offset": {
+        "x": 18,
+        "y": 32
+      }
+    },
+    {
+      "node": "chip-2",
+      "layer": "daytabs",
+      "parent": "daytabs",
+      "role": "button",
+      "rect": {
+        "x": 352,
+        "y": 132,
+        "w": 224,
+        "h": 56
+      },
+      "fill": "#fffdf8",
+      "radius": 10,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "slot": 2,
+      "day": "2027-11-11",
+      "active": false,
+      "offset": {
+        "x": 256,
+        "y": 0
+      }
+    },
+    {
+      "node": "chip-2-day",
+      "layer": "daytabs",
+      "parent": "chip-2",
+      "role": "text",
+      "rect": {
+        "x": 370,
+        "y": 140,
+        "w": 130,
+        "h": 23
+      },
+      "type": {
+        "size": 16,
+        "leading": 23,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "11月11日",
+      "offset": {
+        "x": 18,
+        "y": 8
+      }
+    },
+    {
+      "node": "chip-2-num",
+      "layer": "daytabs",
+      "parent": "chip-2",
+      "role": "text",
+      "rect": {
+        "x": 502,
+        "y": 142,
+        "w": 56,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "right",
+      "copy": "2 场",
+      "offset": {
+        "x": 150,
+        "y": 10
+      }
+    },
+    {
+      "node": "chip-2-wk",
+      "layer": "daytabs",
+      "parent": "chip-2",
+      "role": "text",
+      "rect": {
+        "x": 370,
+        "y": 164,
+        "w": 130,
+        "h": 17
+      },
+      "type": {
+        "size": 12,
+        "leading": 17,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "周四",
+      "offset": {
+        "x": 18,
+        "y": 32
+      }
+    },
+    {
+      "node": "chip-3",
+      "layer": "daytabs",
+      "parent": "daytabs",
+      "role": "button",
+      "rect": {
+        "x": 608,
+        "y": 132,
+        "w": 224,
+        "h": 56
+      },
+      "fill": "#fffdf8",
+      "radius": 10,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "slot": 3,
+      "day": "2027-11-12",
+      "active": false,
+      "offset": {
+        "x": 512,
+        "y": 0
+      }
+    },
+    {
+      "node": "chip-3-day",
+      "layer": "daytabs",
+      "parent": "chip-3",
+      "role": "text",
+      "rect": {
+        "x": 626,
+        "y": 140,
+        "w": 130,
+        "h": 23
+      },
+      "type": {
+        "size": 16,
+        "leading": 23,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "11月12日",
+      "offset": {
+        "x": 18,
+        "y": 8
+      }
+    },
+    {
+      "node": "chip-3-num",
+      "layer": "daytabs",
+      "parent": "chip-3",
+      "role": "text",
+      "rect": {
+        "x": 758,
+        "y": 142,
+        "w": 56,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "right",
+      "copy": "2 场",
+      "offset": {
+        "x": 150,
+        "y": 10
+      }
+    },
+    {
+      "node": "chip-3-wk",
+      "layer": "daytabs",
+      "parent": "chip-3",
+      "role": "text",
+      "rect": {
+        "x": 626,
+        "y": 164,
+        "w": 130,
+        "h": 17
+      },
+      "type": {
+        "size": 12,
+        "leading": 17,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "周五",
+      "offset": {
+        "x": 18,
+        "y": 32
+      }
+    },
+    {
+      "node": "chip-4",
+      "layer": "daytabs",
+      "parent": "daytabs",
+      "role": "button",
+      "rect": {
+        "x": 864,
+        "y": 132,
+        "w": 224,
+        "h": 56
+      },
+      "fill": "#fffdf8",
+      "radius": 10,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "slot": 4,
+      "day": "2027-11-13",
+      "active": false,
+      "offset": {
+        "x": 768,
+        "y": 0
+      }
+    },
+    {
+      "node": "chip-4-day",
+      "layer": "daytabs",
+      "parent": "chip-4",
+      "role": "text",
+      "rect": {
+        "x": 882,
+        "y": 140,
+        "w": 130,
+        "h": 23
+      },
+      "type": {
+        "size": 16,
+        "leading": 23,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "11月13日",
+      "offset": {
+        "x": 18,
+        "y": 8
+      }
+    },
+    {
+      "node": "chip-4-num",
+      "layer": "daytabs",
+      "parent": "chip-4",
+      "role": "text",
+      "rect": {
+        "x": 1014,
+        "y": 142,
+        "w": 56,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "right",
+      "copy": "2 场",
+      "offset": {
+        "x": 150,
+        "y": 10
+      }
+    },
+    {
+      "node": "chip-4-wk",
+      "layer": "daytabs",
+      "parent": "chip-4",
+      "role": "text",
+      "rect": {
+        "x": 882,
+        "y": 164,
+        "w": 130,
+        "h": 17
+      },
+      "type": {
+        "size": 12,
+        "leading": 17,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "周六",
+      "offset": {
+        "x": 18,
+        "y": 32
+      }
+    },
+    {
+      "node": "chip-5",
+      "layer": "daytabs",
+      "parent": "daytabs",
+      "role": "button",
+      "rect": {
+        "x": 1120,
+        "y": 132,
+        "w": 224,
+        "h": 56
+      },
+      "fill": "#fffdf8",
+      "radius": 10,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "slot": 5,
+      "day": "2027-11-14",
+      "active": false,
+      "offset": {
+        "x": 1024,
+        "y": 0
+      }
+    },
+    {
+      "node": "chip-5-day",
+      "layer": "daytabs",
+      "parent": "chip-5",
+      "role": "text",
+      "rect": {
+        "x": 1138,
+        "y": 140,
+        "w": 130,
+        "h": 23
+      },
+      "type": {
+        "size": 16,
+        "leading": 23,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "11月14日",
+      "offset": {
+        "x": 18,
+        "y": 8
+      }
+    },
+    {
+      "node": "chip-5-num",
+      "layer": "daytabs",
+      "parent": "chip-5",
+      "role": "text",
+      "rect": {
+        "x": 1270,
+        "y": 142,
+        "w": 56,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "right",
+      "copy": "2 场",
+      "offset": {
+        "x": 150,
+        "y": 10
+      }
+    },
+    {
+      "node": "chip-5-wk",
+      "layer": "daytabs",
+      "parent": "chip-5",
+      "role": "text",
+      "rect": {
+        "x": 1138,
+        "y": 164,
+        "w": 130,
+        "h": 17
+      },
+      "type": {
+        "size": 12,
+        "leading": 17,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "周日",
+      "offset": {
+        "x": 18,
+        "y": 32
+      }
+    },
+    {
+      "node": "sessionlist",
+      "layer": "sessionlist",
+      "parent": "",
+      "role": "zone",
+      "rect": {
+        "x": 96,
+        "y": 216,
+        "w": 780,
+        "h": 612
+      },
+      "fill": "transparent"
+    },
+    {
+      "node": "talk-1",
+      "layer": "sessionlist",
+      "parent": "sessionlist",
+      "role": "card",
+      "rect": {
+        "x": 96,
+        "y": 216,
+        "w": 780,
+        "h": 132
+      },
+      "fill": "#fffdf8",
+      "radius": 14,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "shadow": "0 4px 14px rgba(51, 40, 74, 0.09)",
+      "slot": 1,
+      "session": "T101",
+      "offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "node": "talk-1-when",
+      "layer": "sessionlist",
+      "parent": "talk-1",
+      "role": "box",
+      "rect": {
+        "x": 110,
+        "y": 230,
+        "w": 176,
+        "h": 104
+      },
+      "fill": "#f5f1ea",
+      "radius": 8,
+      "offset": {
+        "x": 14,
+        "y": 14
+      }
+    },
+    {
+      "node": "talk-1-day",
+      "layer": "sessionlist",
+      "parent": "talk-1-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 242,
+        "w": 148,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "11月10日 周三",
+      "offset": {
+        "x": 14,
+        "y": 12
+      }
+    },
+    {
+      "node": "talk-1-clock",
+      "layer": "sessionlist",
+      "parent": "talk-1-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 266,
+        "w": 148,
+        "h": 26
+      },
+      "type": {
+        "size": 17,
+        "leading": 26,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "08:40–09:30",
+      "offset": {
+        "x": 14,
+        "y": 36
+      }
+    },
+    {
+      "node": "talk-1-place",
+      "layer": "sessionlist",
+      "parent": "talk-1-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 300,
+        "w": 148,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "南厅 305",
+      "offset": {
+        "x": 14,
+        "y": 70
+      }
+    },
+    {
+      "node": "talk-1-name",
+      "layer": "sessionlist",
+      "parent": "talk-1",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 250,
+        "w": 440,
+        "h": 30
+      },
+      "type": {
+        "size": 20,
+        "leading": 30,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "十分钟讲清版式网格",
+      "offset": {
+        "x": 212,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-1-by",
+      "layer": "sessionlist",
+      "parent": "talk-1",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 290,
+        "w": 440,
+        "h": 22
+      },
+      "type": {
+        "size": 14,
+        "leading": 22,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "分享人：沈知遥",
+      "offset": {
+        "x": 212,
+        "y": 74
+      }
+    },
+    {
+      "node": "talk-1-code",
+      "layer": "sessionlist",
+      "parent": "talk-1",
+      "role": "badge",
+      "rect": {
+        "x": 798,
+        "y": 250,
+        "w": 64,
+        "h": 28
+      },
+      "fill": "#f9e6d6",
+      "radius": 6,
+      "type": {
+        "size": 12,
+        "leading": 28,
+        "weight": 700
+      },
+      "color": "#a0460f",
+      "anchor": "center",
+      "copy": "T101",
+      "offset": {
+        "x": 702,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-2",
+      "layer": "sessionlist",
+      "parent": "sessionlist",
+      "role": "card",
+      "rect": {
+        "x": 96,
+        "y": 364,
+        "w": 780,
+        "h": 132
+      },
+      "fill": "#fffdf8",
+      "radius": 14,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "shadow": "0 4px 14px rgba(51, 40, 74, 0.09)",
+      "slot": 2,
+      "session": "T102",
+      "offset": {
+        "x": 0,
+        "y": 148
+      }
+    },
+    {
+      "node": "talk-2-when",
+      "layer": "sessionlist",
+      "parent": "talk-2",
+      "role": "box",
+      "rect": {
+        "x": 110,
+        "y": 378,
+        "w": 176,
+        "h": 104
+      },
+      "fill": "#f5f1ea",
+      "radius": 8,
+      "offset": {
+        "x": 14,
+        "y": 14
+      }
+    },
+    {
+      "node": "talk-2-day",
+      "layer": "sessionlist",
+      "parent": "talk-2-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 390,
+        "w": 148,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "11月10日 周三",
+      "offset": {
+        "x": 14,
+        "y": 12
+      }
+    },
+    {
+      "node": "talk-2-clock",
+      "layer": "sessionlist",
+      "parent": "talk-2-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 414,
+        "w": 148,
+        "h": 26
+      },
+      "type": {
+        "size": 17,
+        "leading": 26,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "10:00–10:50",
+      "offset": {
+        "x": 14,
+        "y": 36
+      }
+    },
+    {
+      "node": "talk-2-place",
+      "layer": "sessionlist",
+      "parent": "talk-2-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 448,
+        "w": 148,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "南厅 201",
+      "offset": {
+        "x": 14,
+        "y": 70
+      }
+    },
+    {
+      "node": "talk-2-name",
+      "layer": "sessionlist",
+      "parent": "talk-2",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 398,
+        "w": 440,
+        "h": 30
+      },
+      "type": {
+        "size": 20,
+        "leading": 30,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "字体配对现场演示",
+      "offset": {
+        "x": 212,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-2-by",
+      "layer": "sessionlist",
+      "parent": "talk-2",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 438,
+        "w": 440,
+        "h": 22
+      },
+      "type": {
+        "size": 14,
+        "leading": 22,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "分享人：晏听澜",
+      "offset": {
+        "x": 212,
+        "y": 74
+      }
+    },
+    {
+      "node": "talk-2-code",
+      "layer": "sessionlist",
+      "parent": "talk-2",
+      "role": "badge",
+      "rect": {
+        "x": 798,
+        "y": 398,
+        "w": 64,
+        "h": 28
+      },
+      "fill": "#f9e6d6",
+      "radius": 6,
+      "type": {
+        "size": 12,
+        "leading": 28,
+        "weight": 700
+      },
+      "color": "#a0460f",
+      "anchor": "center",
+      "copy": "T102",
+      "offset": {
+        "x": 702,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-3",
+      "layer": "sessionlist",
+      "parent": "sessionlist",
+      "role": "card",
+      "rect": {
+        "x": 96,
+        "y": 512,
+        "w": 780,
+        "h": 132
+      },
+      "fill": "#fffdf8",
+      "radius": 14,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "shadow": "0 4px 14px rgba(51, 40, 74, 0.09)",
+      "slot": 3,
+      "session": "T103",
+      "offset": {
+        "x": 0,
+        "y": 296
+      }
+    },
+    {
+      "node": "talk-3-when",
+      "layer": "sessionlist",
+      "parent": "talk-3",
+      "role": "box",
+      "rect": {
+        "x": 110,
+        "y": 526,
+        "w": 176,
+        "h": 104
+      },
+      "fill": "#f5f1ea",
+      "radius": 8,
+      "offset": {
+        "x": 14,
+        "y": 14
+      }
+    },
+    {
+      "node": "talk-3-day",
+      "layer": "sessionlist",
+      "parent": "talk-3-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 538,
+        "w": 148,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "11月10日 周三",
+      "offset": {
+        "x": 14,
+        "y": 12
+      }
+    },
+    {
+      "node": "talk-3-clock",
+      "layer": "sessionlist",
+      "parent": "talk-3-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 562,
+        "w": 148,
+        "h": 26
+      },
+      "type": {
+        "size": 17,
+        "leading": 26,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "13:20–14:10",
+      "offset": {
+        "x": 14,
+        "y": 36
+      }
+    },
+    {
+      "node": "talk-3-place",
+      "layer": "sessionlist",
+      "parent": "talk-3-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 596,
+        "w": 148,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "北厅 102",
+      "offset": {
+        "x": 14,
+        "y": 70
+      }
+    },
+    {
+      "node": "talk-3-name",
+      "layer": "sessionlist",
+      "parent": "talk-3",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 546,
+        "w": 440,
+        "h": 30
+      },
+      "type": {
+        "size": 20,
+        "leading": 30,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "当图表标注遇到长文本",
+      "offset": {
+        "x": 212,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-3-by",
+      "layer": "sessionlist",
+      "parent": "talk-3",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 586,
+        "w": 440,
+        "h": 22
+      },
+      "type": {
+        "size": 14,
+        "leading": 22,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "分享人：简青梧",
+      "offset": {
+        "x": 212,
+        "y": 74
+      }
+    },
+    {
+      "node": "talk-3-code",
+      "layer": "sessionlist",
+      "parent": "talk-3",
+      "role": "badge",
+      "rect": {
+        "x": 798,
+        "y": 546,
+        "w": 64,
+        "h": 28
+      },
+      "fill": "#f9e6d6",
+      "radius": 6,
+      "type": {
+        "size": 12,
+        "leading": 28,
+        "weight": 700
+      },
+      "color": "#a0460f",
+      "anchor": "center",
+      "copy": "T103",
+      "offset": {
+        "x": 702,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-4",
+      "layer": "sessionlist",
+      "parent": "sessionlist",
+      "role": "card",
+      "rect": {
+        "x": 96,
+        "y": 660,
+        "w": 780,
+        "h": 132
+      },
+      "fill": "#fffdf8",
+      "radius": 14,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "shadow": "0 4px 14px rgba(51, 40, 74, 0.09)",
+      "slot": 4,
+      "session": "T104",
+      "offset": {
+        "x": 0,
+        "y": 444
+      }
+    },
+    {
+      "node": "talk-4-when",
+      "layer": "sessionlist",
+      "parent": "talk-4",
+      "role": "box",
+      "rect": {
+        "x": 110,
+        "y": 674,
+        "w": 176,
+        "h": 104
+      },
+      "fill": "#f5f1ea",
+      "radius": 8,
+      "offset": {
+        "x": 14,
+        "y": 14
+      }
+    },
+    {
+      "node": "talk-4-day",
+      "layer": "sessionlist",
+      "parent": "talk-4-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 686,
+        "w": 148,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "11月10日 周三",
+      "offset": {
+        "x": 14,
+        "y": 12
+      }
+    },
+    {
+      "node": "talk-4-clock",
+      "layer": "sessionlist",
+      "parent": "talk-4-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 710,
+        "w": 148,
+        "h": 26
+      },
+      "type": {
+        "size": 17,
+        "leading": 26,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "15:00–15:50",
+      "offset": {
+        "x": 14,
+        "y": 36
+      }
+    },
+    {
+      "node": "talk-4-place",
+      "layer": "sessionlist",
+      "parent": "talk-4-when",
+      "role": "text",
+      "rect": {
+        "x": 124,
+        "y": 744,
+        "w": 148,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "北厅 208",
+      "offset": {
+        "x": 14,
+        "y": 70
+      }
+    },
+    {
+      "node": "talk-4-name",
+      "layer": "sessionlist",
+      "parent": "talk-4",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 694,
+        "w": 440,
+        "h": 30
+      },
+      "type": {
+        "size": 20,
+        "leading": 30,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "色彩系统：从草图到定稿",
+      "offset": {
+        "x": 212,
+        "y": 34
+      }
+    },
+    {
+      "node": "talk-4-by",
+      "layer": "sessionlist",
+      "parent": "talk-4",
+      "role": "text",
+      "rect": {
+        "x": 308,
+        "y": 734,
+        "w": 440,
+        "h": 22
+      },
+      "type": {
+        "size": 14,
+        "leading": 22,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "分享人：谢怀瑾",
+      "offset": {
+        "x": 212,
+        "y": 74
+      }
+    },
+    {
+      "node": "talk-4-code",
+      "layer": "sessionlist",
+      "parent": "talk-4",
+      "role": "badge",
+      "rect": {
+        "x": 798,
+        "y": 694,
+        "w": 64,
+        "h": 28
+      },
+      "fill": "#f9e6d6",
+      "radius": 6,
+      "type": {
+        "size": 12,
+        "leading": 28,
+        "weight": 700
+      },
+      "color": "#a0460f",
+      "anchor": "center",
+      "copy": "T104",
+      "offset": {
+        "x": 702,
+        "y": 34
+      }
+    },
+    {
+      "node": "tally",
+      "layer": "sessionlist",
+      "parent": "sessionlist",
+      "role": "text",
+      "rect": {
+        "x": 96,
+        "y": 808,
+        "w": 780,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "11-10 当天 4 场 · 全周共 12 场",
+      "offset": {
+        "x": 0,
+        "y": 592
+      }
+    },
+    {
+      "node": "signupcard",
+      "layer": "signupcard",
+      "parent": "",
+      "role": "zone",
+      "rect": {
+        "x": 924,
+        "y": 216,
+        "w": 420,
+        "h": 612
+      },
+      "fill": "#fffdf8",
+      "radius": 18,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "shadow": "0 12px 32px rgba(51, 40, 74, 0.12)"
+    },
+    {
+      "node": "rsvp-head",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "text",
+      "rect": {
+        "x": 948,
+        "y": 240,
+        "w": 372,
+        "h": 32
+      },
+      "type": {
+        "size": 21,
+        "leading": 32,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "预约这场",
+      "offset": {
+        "x": 24,
+        "y": 24
+      }
+    },
+    {
+      "node": "rsvp-tip",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "text",
+      "rect": {
+        "x": 948,
+        "y": 294,
+        "w": 372,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "先在左边点一场日程，再点下面的按钮。",
+      "offset": {
+        "x": 24,
+        "y": 78
+      }
+    },
+    {
+      "node": "rsvp-pick",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "box",
+      "rect": {
+        "x": 948,
+        "y": 336,
+        "w": 372,
+        "h": 160
+      },
+      "fill": "#f5f1ea",
+      "radius": 10,
+      "offset": {
+        "x": 24,
+        "y": 120
+      }
+    },
+    {
+      "node": "rsvp-pick-mark",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "svg",
+      "rect": {
+        "x": 964,
+        "y": 352,
+        "w": 18,
+        "h": 18
+      },
+      "fill": "transparent",
+      "offset": {
+        "x": 16,
+        "y": 16
+      }
+    },
+    {
+      "node": "rsvp-pick-cap",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "text",
+      "rect": {
+        "x": 990,
+        "y": 352,
+        "w": 300,
+        "h": 19
+      },
+      "type": {
+        "size": 12,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "当前选择",
+      "offset": {
+        "x": 42,
+        "y": 16
+      }
+    },
+    {
+      "node": "rsvp-pick-name",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "text",
+      "rect": {
+        "x": 964,
+        "y": 381,
+        "w": 340,
+        "h": 29
+      },
+      "type": {
+        "size": 19,
+        "leading": 29,
+        "weight": 700
+      },
+      "color": "#2a2433",
+      "anchor": "left",
+      "copy": "还没有选场次",
+      "offset": {
+        "x": 16,
+        "y": 45
+      }
+    },
+    {
+      "node": "rsvp-pick-when",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "text",
+      "rect": {
+        "x": 964,
+        "y": 414,
+        "w": 340,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "点左边的日程卡选一场",
+      "offset": {
+        "x": 16,
+        "y": 78
+      }
+    },
+    {
+      "node": "rsvp-pick-by",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "text",
+      "rect": {
+        "x": 964,
+        "y": 438,
+        "w": 340,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "分享人：—",
+      "offset": {
+        "x": 16,
+        "y": 102
+      }
+    },
+    {
+      "node": "rsvp-pick-place",
+      "layer": "signupcard",
+      "parent": "rsvp-pick",
+      "role": "text",
+      "rect": {
+        "x": 964,
+        "y": 462,
+        "w": 340,
+        "h": 20
+      },
+      "type": {
+        "size": 13,
+        "leading": 20,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "地点：—",
+      "offset": {
+        "x": 16,
+        "y": 126
+      }
+    },
+    {
+      "node": "rsvp-who-label",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "text",
+      "rect": {
+        "x": 948,
+        "y": 518,
+        "w": 372,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "称呼",
+      "offset": {
+        "x": 24,
+        "y": 302
+      }
+    },
+    {
+      "node": "rsvp-who",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "input",
+      "rect": {
+        "x": 948,
+        "y": 542,
+        "w": 372,
+        "h": 44
+      },
+      "fill": "#fffdf8",
+      "radius": 8,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "type": {
+        "size": 14
+      },
+      "color": "#2a2433",
+      "placeholder": "怎么称呼你",
+      "placeholder_color": "#b5ab9c",
+      "offset": {
+        "x": 24,
+        "y": 326
+      }
+    },
+    {
+      "node": "rsvp-mail-label",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "text",
+      "rect": {
+        "x": 948,
+        "y": 608,
+        "w": 372,
+        "h": 18
+      },
+      "type": {
+        "size": 12,
+        "leading": 18,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "邮箱",
+      "offset": {
+        "x": 24,
+        "y": 392
+      }
+    },
+    {
+      "node": "rsvp-mail",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "input",
+      "rect": {
+        "x": 948,
+        "y": 632,
+        "w": 372,
+        "h": 44
+      },
+      "fill": "#fffdf8",
+      "radius": 8,
+      "border_width": 2,
+      "border_color": "#e2d9cb",
+      "type": {
+        "size": 14
+      },
+      "color": "#2a2433",
+      "placeholder": "you@example.org",
+      "placeholder_color": "#b5ab9c",
+      "offset": {
+        "x": 24,
+        "y": 416
+      }
+    },
+    {
+      "node": "rsvp-msg",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "text",
+      "rect": {
+        "x": 948,
+        "y": 696,
+        "w": 372,
+        "h": 38
+      },
+      "type": {
+        "size": 13,
+        "leading": 19,
+        "weight": 400
+      },
+      "color": "#6f6480",
+      "anchor": "left",
+      "copy": "演示页面：信息只留在本机，不会提交到任何服务器。",
+      "wrap": true,
+      "offset": {
+        "x": 24,
+        "y": 480
+      }
+    },
+    {
+      "node": "rsvp-go",
+      "layer": "signupcard",
+      "parent": "signupcard",
+      "role": "button",
+      "rect": {
+        "x": 948,
+        "y": 756,
+        "w": 372,
+        "h": 48
+      },
+      "fill": "#ebe4d8",
+      "radius": 10,
+      "border_width": 0,
+      "type": {
+        "size": 17,
+        "leading": 25,
+        "weight": 700
+      },
+      "color": "#a69c8d",
+      "anchor": "center",
+      "copy": "提交预约",
+      "offset": {
+        "x": 24,
+        "y": 540
+      }
+    }
+  ]
+}
